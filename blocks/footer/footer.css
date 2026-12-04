@@ -1,20 +1,17 @@
 footer {
   background-color: var(--light-color);
+  color: var(--muted-color);
   font-size: var(--body-font-size-xs);
 }
 
 footer .footer > div {
+  box-sizing: border-box;
   margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  max-width: var(--page-width);
+  padding: 40px var(--page-gutter) 32px;
 }
 
 footer .footer p {
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
-  }
-}

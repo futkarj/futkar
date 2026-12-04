@@ -10,83 +10,99 @@
  * governing permissions and limitations under the License.
  */
 
+/*
+ * Futkar design tokens.
+ * Warm paper ground, ink text, one terracotta accent. Neutrals are tinted toward the accent's hue
+ * so nothing on the page is a dead grey. Set in OKLCH so light and dark steps stay perceptually even.
+ */
 :root {
-  /* colors */
-  --background-color: #fbf8f4;
-  --light-color: #f3ede5;
-  --dark-color: #5a5249;
-  --text-color: #1f1b16;
-  --link-color: #a9481f;
-  --link-hover-color: #7f3313;
+  /* colors (names kept from the boilerplate: blocks read them) */
+  --background-color: oklch(97.6% 0.009 75deg);
+  --light-color: oklch(94.6% 0.014 70deg);
+  --dark-color: oklch(40% 0.02 55deg);
+  --text-color: oklch(23% 0.018 55deg);
+  --link-color: oklch(50% 0.145 42deg);
+  --link-hover-color: oklch(41% 0.13 40deg);
 
   /* futkar */
-  --surface-color: #fff;
-  --border-color: #e6ddd2;
-  --muted-color: #6b6258;
+  --surface-color: oklch(99% 0.005 75deg);
+  --border-color: oklch(87.5% 0.018 65deg);
+  --muted-color: oklch(45% 0.022 55deg);
+  --selection-color: oklch(88% 0.06 50deg);
+  --focus-ring: 0 0 0 3px var(--background-color), 0 0 0 5px var(--link-color);
 
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  /* fonts: Martel for display, Mukta for reading */
+  --body-font-family: mukta, mukta-fallback, sans-serif;
+  --heading-font-family: martel, martel-fallback, serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-l: 1.25rem;
+  --body-font-size-m: 1.125rem;
+  --body-font-size-s: 1rem;
+  --body-font-size-xs: 0.9375rem;
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* heading sizes: fluid between phone and desktop, display capped well under 6rem */
+  --heading-font-size-xxl: clamp(3rem, 1.9rem + 4.6vw, 5.25rem);
+  --heading-font-size-xl: clamp(2rem, 1.55rem + 1.9vw, 2.75rem);
+  --heading-font-size-l: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+  --heading-font-size-m: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --heading-font-size-s: 1.25rem;
+  --heading-font-size-xs: 1.125rem;
+
+  /* layout */
+  --page-width: 1120px;
+  --page-gutter: 24px;
+  --section-space: clamp(48px, 2rem + 3vw, 88px);
+  --measure: 66ch;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 72px;
+
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background-color: #15120f;
-    --light-color: #1e1a16;
-    --dark-color: #c9bfb3;
-    --text-color: #efe8df;
-    --link-color: #f08a5d;
-    --link-hover-color: #ffb08a;
-    --surface-color: #1c1814;
-    --border-color: #352e27;
-    --muted-color: #a89d90;
+    --background-color: oklch(18.5% 0.012 55deg);
+    --light-color: oklch(22% 0.014 55deg);
+    --dark-color: oklch(82% 0.015 70deg);
+    --text-color: oklch(93% 0.012 75deg);
+    --link-color: oklch(74% 0.13 48deg);
+    --link-hover-color: oklch(83% 0.1 55deg);
+    --surface-color: oklch(21% 0.013 55deg);
+    --border-color: oklch(33% 0.016 55deg);
+    --muted-color: oklch(75% 0.018 65deg);
+    --selection-color: oklch(40% 0.08 45deg);
   }
-}
-
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
 }
 
 @media (width >= 900px) {
   :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+    --page-gutter: 40px;
   }
+}
+
+/* fallback fonts, metric-matched so the swap to the web fonts doesn't reflow the page */
+@font-face {
+  font-family: martel-fallback;
+  font-weight: 700;
+  size-adjust: 116.8%;
+  ascent-override: 96.8%;
+  descent-override: 48%;
+  line-gap-override: 0%;
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold');
+}
+
+@font-face {
+  font-family: mukta-fallback;
+  size-adjust: 91.7%;
+  ascent-override: 123.2%;
+  descent-override: 57.8%;
+  line-gap-override: 0%;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
 }
 
 body {
@@ -97,6 +113,27 @@ body {
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
   line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--link-color);
+  scrollbar-color: var(--border-color) var(--background-color);
+}
+
+::selection {
+  background-color: var(--selection-color);
+  color: var(--text-color);
+}
+
+:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--focus-ring);
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 body.appear {
@@ -123,11 +160,13 @@ h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
   scroll-margin: 40px;
 }
 
@@ -144,8 +183,16 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+p,
+li,
+dd,
+blockquote {
+  max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 code,
@@ -162,7 +209,7 @@ pre {
 }
 
 main > div {
-  margin: 40px 16px;
+  margin: 40px var(--page-gutter);
 }
 
 input,
@@ -175,13 +222,16 @@ button {
 /* links */
 a:any-link {
   color: var(--link-color);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
   overflow-wrap: break-word;
+  transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
 }
 
 a:hover {
   color: var(--link-hover-color);
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 /* buttons */
@@ -316,77 +366,154 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding: var(--section-space) 0;
 }
 
 main > .section > div {
-  max-width: 880px;
-  margin: auto;
-  padding: 0 24px;
-}
-
-main > .section:first-of-type {
-  margin-top: 0;
-}
-
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
-  }
+  width: min(100% - 2 * var(--page-gutter), var(--page-width) - 2 * var(--page-gutter));
+  margin: 0 auto;
 }
 
 /* section metadata */
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
-  margin: 0;
-  padding: 40px 0;
 }
 
-/* futkar: page layout */
-main .section + .section {
-  padding-top: 40px;
+/*
+ * futkar: page layout.
+ * Each section after the hero is a ruled spread: the heading sits in a left column, the reading
+ * column runs beside it at a comfortable measure. On phones the two collapse into one column.
+ */
+main > .section + .section > div:first-child {
   border-top: 1px solid var(--border-color);
+  padding-top: var(--section-space);
 }
 
-main .section:first-of-type {
-  padding-top: 72px;
-  padding-bottom: 56px;
+main > .section + .section {
+  padding-top: 0;
 }
 
-main .section:first-of-type h1 {
-  font-size: var(--heading-font-size-xxl);
-  letter-spacing: -0.02em;
-  margin-bottom: 8px;
-}
-
-main .section:first-of-type h1 + p strong {
-  display: block;
-  color: var(--link-color);
-  font-size: var(--heading-font-size-s);
-  font-family: var(--heading-font-family);
-}
-
-main .section:first-of-type p {
-  max-width: 640px;
-}
-
-main h2 {
+main > .section + .section h2 {
+  margin-top: 0;
   font-size: var(--heading-font-size-l);
 }
 
+@media (width >= 900px) {
+  main > .section + .section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 64px;
+    width: min(100% - 2 * var(--page-gutter), var(--page-width) - 2 * var(--page-gutter));
+    margin: 0 auto;
+    padding-inline: 0;
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--section-space);
+  }
+
+  main > .section + .section > div {
+    display: contents;
+  }
+
+  main > .section + .section > div > * {
+    grid-column: 2;
+  }
+
+  main > .section + .section > .default-content-wrapper > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+    align-self: start;
+    position: sticky;
+    top: 32px;
+    padding-top: 0.15em;
+  }
+
+  main > .section + .section > div > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* futkar: hero. The name is the headline, the promise follows in the accent. */
+main > .section:first-of-type {
+  padding-top: clamp(48px, 2rem + 8vw, 144px);
+  padding-bottom: var(--section-space);
+}
+
+main > .section:first-of-type h1 {
+  margin: 0 0 0.2em;
+  font-size: var(--heading-font-size-xxl);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+main > .section:first-of-type p {
+  max-width: 36em;
+  font-size: var(--body-font-size-l);
+  line-height: 1.55;
+}
+
+main > .section:first-of-type h1 + p {
+  margin-bottom: 1.25em;
+}
+
+main > .section:first-of-type h1 + p strong {
+  display: block;
+  color: var(--link-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
 /* futkar: the hero's call-to-action link reads as a button */
-main .section:first-of-type p > a:only-child {
+main > .section:first-of-type p > a:only-child {
   display: inline-block;
-  margin-top: 8px;
-  padding: 10px 22px;
+  margin-top: 0.5em;
+  padding: 0.7em 1.5em 0.6em;
   border-radius: 999px;
   background: var(--link-color);
   color: var(--background-color);
+  font-size: var(--body-font-size-m);
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
+  transition: background-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
 }
 
-main .section:first-of-type p > a:only-child:hover {
+main > .section:first-of-type p > a:only-child:hover {
   background: var(--link-hover-color);
+  color: var(--background-color);
+}
+
+main > .section:first-of-type p > a:only-child:active {
+  transform: translateY(1px);
+}
+
+/* futkar: closing call to action. The address is the action, so it is set large. */
+main > .section:last-of-type p > a[href^='mailto:']:only-child {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+main > .section:last-of-type p:has(+ p > a[href^='mailto:']:only-child) {
+  margin-bottom: 0.25em;
+  color: var(--muted-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

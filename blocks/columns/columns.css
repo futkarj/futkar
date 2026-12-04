@@ -1,11 +1,15 @@
+/*
+ * futkar: services as a ruled list, not a grid of boxed cards.
+ * Each item hangs from a hairline; the heading leads, the description follows in a quieter voice.
+ */
+.columns {
+  margin-top: 1.5em;
+}
+
 .columns > div {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.columns > div + div {
-  margin-top: 24px;
+  gap: 0;
 }
 
 .columns img {
@@ -14,15 +18,19 @@
 
 .columns > div > div {
   order: 1;
-  padding: 24px;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  background: var(--surface-color);
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--border-color);
+}
+
+.columns > div:first-child > div:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .columns > div > div h3 {
-  margin-top: 0;
-  font-size: var(--heading-font-size-xs);
+  margin: 0 0 0.4em;
+  font-size: var(--heading-font-size-s);
+  line-height: 1.25;
 }
 
 .columns > div > div p {
@@ -40,14 +48,24 @@
 
 @media (width >= 900px) {
   .columns > div {
+    flex-direction: row;
     align-items: stretch;
-    flex-direction: unset;
-    gap: 24px;
+    gap: 48px;
   }
 
   .columns > div > div {
     flex: 1;
     order: unset;
+    padding: 28px 0 32px;
+  }
+
+  /* the first row sits flush under the section heading; later rows hang from a hairline */
+  .columns {
+    margin-top: 0;
+  }
+
+  .columns > div:first-child > div {
+    border-top: 0;
+    padding-top: 0;
   }
 }
-
